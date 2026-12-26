@@ -1,0 +1,3133 @@
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>جاسم الواسطي</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap-theme.min.css" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0px;
+      overflow: hidden;
+      height: 100%;
+      text-align-last: center;
+    }
+
+    body {
+      max-width: 1024px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    th,
+    td {
+      padding: 15px;
+    }
+
+    select {
+      padding: 2px 15px;
+      background-color: rgb(181, 222, 255);
+      font-weight: 600;
+      padding: 5px 0;
+    }
+
+    select option {
+      font-size: 11px;
+    }
+
+    .innerControls input {
+      font-weight: normal;
+      float: right;
+    }
+
+    .innerControls.permalink {
+      display: inline-block;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        color: #ddd;
+        background-color: #111;
+      }
+
+      button,
+      optgroup,
+      select {
+        background-color: rgb(0, 40, 70);
+      }
+
+      input,
+      textarea {
+        background-color: #222;
+      }
+
+      label {
+        font-weight: initial;
+      }
+
+      a {
+        color: #337ab7;
+      }
+
+      pre {
+        background-color: #050505;
+        border-color: #333;
+        color: #ccc;
+      }
+
+      .ace-github {
+        background: #000;
+        color: #fff;
+      }
+
+      .ace-github .ace_gutter {
+        background: #181818;
+        color: #888;
+      }
+
+      .ace-github .ace_marker-layer .ace_active-line {
+        background: #111;
+      }
+
+      .ace-github.ace_focus .ace_marker-layer .ace_active-line {
+        background: #321;
+      }
+
+      div.config-editor-commands {
+        background-color: #444;
+        border-color: #333;
+      }
+
+      button.btn {
+        color: #050505;
+      }
+
+      #bufferedCanvas {
+        background: #bbb;
+        display: none;
+      }
+    }
+
+    #controls {
+      display: flex;
+      flex-direction: column;
+      width: 80%;
+      max-width: 1200px;
+      margin: 0 auto 20px auto;
+      border: 1px solid #606060;
+      overflow: hidden;
+    }
+
+    .demo-controls-wrapper {
+      flex: 1 1 auto;
+      max-width: 100%;
+      padding: 5px 5px 0 3px;
+    }
+
+    .config-editor-wrapper {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      border-top: solid 1px #ccc;
+      height: 256px;
+    }
+
+    .config-editor-container {
+      flex: 1 1 auto;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #config-editor {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+
+    .config-editor-commands {
+      flex: 1 1 auto;
+      background-color: #ddd;
+      border-top: solid 1px rgb(255, 251, 251);
+      padding: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .config-editor-commands label {
+      margin-bottom: 0;
+    }
+
+    .config-editor-commands button {
+      padding: 5px 8px;
+      font-size: 14px;
+    }
+
+    .innerControls {
+      display: flex;
+      font-size: 12px;
+      align-items: center;
+      margin-bottom: 5px;
+      padding-left: 5px;
+      justify-content: space-between;
+    }
+
+    .videoCentered {
+      width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+    }
+
+    .center {
+      width: 70%;
+      min-width: 615px;
+      overflow: hidden;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+    }
+
+    #toggleButtons button {
+      width: 16%;
+      display: inline-block;
+      text-align: center;
+      font-size: 10pt;
+      font-weight: bolder;
+      background-color: rgb(181, 222, 255);
+      padding: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #statusOut {
+      height: auto;
+      max-height: calc((17px * 3) + 19px);
+      overflow: auto;
+    }
+
+    #errorOut {
+      height: auto;
+      max-height: calc((17px * 3) + 19px);
+      overflow: auto;
+    }
+
+
+    /* Small devices (portrait tablets and large phones, 600px and up) */
+    @media only screen and (min-width: 600px) {
+      #controls {
+        flex-direction: row;
+      }
+
+      .demo-controls-wrapper {
+        max-width: 50%;
+      }
+
+      .config-editor-wrapper {
+        height: auto;
+        border-top: 0;
+        border-left: solid 1px #ccc;
+      }
+    }
+
+    .videoCentered {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      margin: auto;
+      display: block;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-color: black;
+
+    }
+
+    .jw-reset {
+      color: inherit;
+      background-color: transparent;
+      padding: 0;
+      margin: 0;
+      float: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1em;
+      line-height: 1em;
+      list-style: none;
+      text-align: left;
+      text-transform: none;
+      vertical-align: baseline;
+      border: 0;
+      direction: ltr;
+      font-variant: inherit;
+      font-stretch: inherit;
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+    }
+
+    #bufferedCanvas {
+      z-index: 7;
+      position: absolute;
+      top: 98.3%;
+    }
+
+    .fullscreen {
+      z-index: 3;
+      position: fixed;
+      bottom: 40px;
+      border: 2px #ff0000 solid;
+      width: 15px;
+      height: 15px;
+      /* border-radius: 50%; */
+      right: 40px;
+      cursor: pointer;
+      /* pointer-events: none; */
+      pointer-events: stroke;
+    }
+
+    .form-group {
+      top: 150px;
+      position: absolute;
+      z-index: 3;
+
+    }
+
+    .mune {
+      position: absolute;
+      /* border:1px solid #ddff00; */
+      overflow-y: auto;
+      top: 80px;
+      left: 5px;
+      width: 120px;
+      height: auto;
+      z-index: 100;
+    }
+
+    .mune button {
+
+      width: 80%;
+      margin: 3px auto;
+
+    }
+
+
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .mune2 {
+      position: absolute;
+      /* border:1px solid #ddff00; */
+      right: -10px;
+      top: 15px;
+      width: 80px;
+      overflow-y: auto;
+      z-index: 10;
+      bottom: 60px;
+
+
+    }
+
+    .video-cont {
+      position: relative;
+      text-align: center;
+      width: 50px;
+      height: 40px;
+      margin: 3px auto;
+      border-radius: 5px;
+      border: 2px solid rgb(255, 255, 0);
+      z-index: 100;
+    }
+
+
+    .video-cont a {
+      position: absolute;
+      bottom: 0px;
+      color: #00fc61;
+      /* text-shadow: 1px 3px 0 #969696, 1px 13px 5px #aba8a8; */
+      margin: auto;
+      top: 20%;
+      left: 0;
+      right: 0;
+      font-size: 100%;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .jms1 {
+
+      position: absolute;
+      border: 1px solid #ddff00;
+      left: 20px;
+      top: 10px;
+      width: 70px;
+      z-index: 10;
+      padding: 2px;
+      display: none;
+    }
+
+    .jms2 {
+
+      position: absolute;
+      border: 1px solid #ddff00;
+      left: 20px;
+      top: 35px;
+      width: 70px;
+      z-index: 10;
+      padding: 2px;
+      display: none;
+    }
+
+    .in4 {
+
+      position: absolute;
+      /* border:1px solid #ddff00; */
+      left: 400px;
+      bottom: 40px;
+
+      z-index: 10;
+
+    }
+
+    .demo-controls-wrapper {
+
+      display: none;
+    }
+
+    .wrapper {
+
+      display: none;
+    }
+
+    #controls {
+      display: none;
+    }
+
+    #player {
+
+      position: absolute;
+      width: 86%;
+      height: 96%;
+      margin: auto;
+      display: block;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+
+
+    }
+
+    #yplayer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      margin: auto;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 0;
+    }
+
+    .immg {
+      border: 2px solid rgb(255, 0, 0);
+
+    }
+  </style>
+  <style>
+    .kk24 {
+      width: 0px;
+      height: 0;
+      visibility: hidden;
+    }
+  </style>
+  <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script> -->
+  <!-- <script src="https://hls-js.netlify.app/dist/hls.js"></script> -->
+  <!-- <script src="https://hls-js.netlify.app/dist/hls.js"></script> -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+
+
+</head>
+
+<body>
+
+  <div class="container jw-reset">
+    <div class="fullscreen" onclick="openFullscreen()"></div>
+    <div class="mune"></div>
+    <div class="mune2"></div>
+
+    <span class="jms1">0</span>
+    <span class="jms2">0</span>
+
+    <center>
+      <div id="ytplayer"></div>
+
+    </center>
+  </div>
+
+  <script>
+
+    var results2 = [
+
+      {
+        elahmad: "https://mn-nl.mncdn.com/khalij/khalij/playlist.m3u8",
+        id: "1",
+        title: " الخليج"
+      },
+      {
+        elahmad: "https://hls.tvhub.tv/hls/osn_family_flix/index.m3u8",
+        id: "2",
+        title: "الراي"
+      },
+      {
+        elahmad: "https://hls.tvhub.tv/hls/movies_action/index.m3u8",
+        id: "3",
+        title: "الشارقة"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8",
+        id: "4",
+        title: " الشرقية "
+      },
+      {
+        elahmad: "https://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/playlist.m3u8",
+        id: "5",
+        title: " ابو ظبي "
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8",
+        id: "6",
+        title: " الوسطى "
+      },
+      {
+        elahmad: "https://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8",
+        id: "7",
+        title: " 1 دبي "
+      },
+      {
+        elahmad: "https://a-go13.streamtec.xyz/hls/stream.m3u8?Key=LlKaIS0jNjmcRFu9-SBE2w&Expires=1669497129",
+        id: "8",
+        title: " دراما "
+      },
+      {
+        elahmad: "https://cdn-indian-pull-stream-7.vshotsapp.com/live/0ccc930f249f390d3853321f9d935be5/playlist.m3u8",
+        id: "9",
+        title: " موسيقى "
+      },
+    ];
+    var results0 = [
+
+      {
+        elahmad: "https://hls.tvhub.tv/hls/osn/index.m3u8",
+        logo: "img/t1.jfif",
+        id: "1",
+        title: "قناة الحرة العراق"
+      },
+      {
+        elahmad: "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+        logo: "img/t2.jfif",
+        id: "2",
+        title: "القناة العراقية الرسمية"
+      },
+      {//https://5d94523502c2d.streamlock.net/alsharqiyalive/mystream/playlist.m3u8//http://188.138.57.138:1935/alsharqiyalive/smil:test01.smil/chunklist_w874560566_b510000_sleng.m3u8
+        elahmad: "https://5d94523502c2d.streamlock.net/alsharqiyalive/mystream/playlist.m3u8", //"https://5d94523502c2d.streamlock.net/alsharqiyalive/mystream/playlist.m3u8",
+        logo: "img/images.jpg",
+        id: "3",
+        title: "الشرقية اخبار"
+      },
+      {
+        elahmad: "https://live-ak.vimeocdn.com/exp=1664624773~acl=%2Fdeed0049-e251-46e9-9699-9eedf2cd3de6%2F%2A~hmac=9975a37ceddc409a80be182c7503c31f305aea2a2af5295bf88fdb0ffb36dfcf/deed0049-e251-46e9-9699-9eedf2cd3de6/chunklist_b2056000.m3u8?max_segments=10",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRl_v6IjdoXJYDNR-s-BFuKy2Ojh1TQ7Fhc7Fi-haQlkXhypxld&usqp=CAU",
+        id: "4",
+        title: "الرابعة"
+      },
+      {
+        elahmad: "https://ghaasiflu.online/Dijlah/tracks-v1a1/mono.m3u8",
+        logo: "",
+        id: "5",
+        title: "دجلة"
+      },
+      {
+        elahmad: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",//https://live-hls-web-ajm.getaj.net/AJM/index.m3u8
+        logo: "img/t3.jfif",
+        id: "6",
+        title: "قناة الجزيرة"
+      },
+
+      {
+        elahmad: "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzuOHm16au66nfau1uSdknXZ6Px7pdTvlSOmt8EbolFREkT-pC&s",
+        id: "7",
+        title: "الحدث"
+      },
+      {
+        elahmad: "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_1080p/chunks.m3u8",//https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8
+        logo: "img/t4.jfif",
+        id: "8",
+        title: " العربية"
+      },
+      {
+        elahmad: "https://stream.skynewsarabia.com/hls/sna.m3u8",
+        logo: "img/t5.jfif",
+        id: "9",
+        title: "امارات"
+      },
+      {
+        elahmad: "http://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/oui9.m3u8",
+        logo: "",
+        id: "10",
+        title: "الميادين"
+      },
+      {
+        elahmad: "https://cdn.catiacast.video/abr/8d2ffb0aba244e8d9101a9488a7daa05/playlist.m3u8",
+        logo: "",
+        id: "11",
+        title: "العراقية"
+      },
+      {
+        elahmad: "https://rt-arb.rttv.com/live/rtarab/playlist.m3u8",
+        logo: "",
+        id: "12",
+        title: "روسيا اليوم"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/inewsiqlive/inewsiq.smil/playlist.m3u8",
+        logo: "https://yt3.ggpht.com/a/AGF-l78xORWykYH1k61EXdv557qZmWZsyEv5DLjLBw=s288-c-k-c0xffffffff-no-rj-mo",
+        id: "13",
+        title: "inews"
+      },
+      {
+        elahmad: "https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/playlist.m3u8",
+        logo: "https://yt3.ggpht.com/a/AGF-l7-ZkWrxA2ZG68xmJ4ehrf912o27-w3EqSPaKA=s176-c-k-c0x00ffffff-no-rj-mo",
+        id: "14",
+        title: "الجغرافية"
+      },
+      {
+        elahmad: "https://tv-trtarabi.live.trt.com.tr/master.m3u8",
+        logo: "https://yt3.ggpht.com/a/AGF-l7_6sEroe6E7pAaRhitZdmNLGYx5rYTaigq6BQ=s176-c-k-c0x00ffffff-no-rj-mo",
+        id: "15",
+        title: "تركيا"
+      },
+
+      {//https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/chunklist_b800000_t64NDgwcA==.m3u8
+        //https://2d02.janjua.pw:8088/adfree/natnat/playlist.m3u8?id=96857&pk=2ffe6f50cf455cb7e086c183b6e7e080139fca9bce12109d469394d7975a9912
+        elahmad: "https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8",
+        logo: "https://i.imgur.com/61MSiq9.png",
+        id: "16",
+        title: "فرنسا"
+      },
+      {
+        elahmad: "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=sumari&t=193e44e6aff9b012a758826beaecdd9f",
+        logo: "https://1.bp.blogspot.com/-gLubIsXJ3vg/XZYbvacpqDI/AAAAAAAACxE/A5nso5xO7ro9f0t-dFeKPpj-xrTlB856wCLcBGAsYHQ/s320/%25D8%25B1%25D9%2588%25D8%25AA%25D8%25A7%25D9%2586%25D8%25A7%2B%25D8%25AE%25D9%2584%25D9%258A%25D8%25AC%25D9%258A%25D8%25A9.jpg",
+        id: "17",
+        title: "السومرية"
+      },
+      {
+        elahmad: "https://media1.livaat.com/AL-RASHEED-HD/index.m3u8",
+        logo: "",
+        id: "18",
+        title: "الرشيد"
+      },
+      {
+        elahmad: "https://cdg8.edge.technocdn.com/arrafidaintv/abr_live/playlist.m3u8",
+        logo: "",
+        id: "19",
+        title: "الرافدين"
+      },
+      {
+        elahmad: "http://cdn.catiacast.video/abr/8d2ffb0aba244e8d9101a9488a7daa05/playlist.m3u8",
+        logo: "",
+        id: "20",
+        title: "العراقية"
+      },
+      {
+        elahmad: "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",//https://live-hls-web-ajd.getaj.net/AJD/index.m3u8
+        logo: "https://1.bp.blogspot.com/-oT3V3bG_9zc/XZXytyDmkgI/AAAAAAAACqQ/Utt9gGGiDIUwjJw5Phty8Bn84lPTRyLNgCLcBGAsYHQ/s1600/%25D8%25A7%25D9%2584%25D8%25AC%25D8%25B2%25D9%258A%25D8%25B1%25D8%25A9%2B%25D8%25A7%25D9%2584%25D9%2588%25D8%25AB%25D8%25A7%25D8%25A6%25D9%2582%25D9%258A%25D8%25A9.jpg",
+        id: "21",
+        title: "الجزيرة الوثائقية"
+      },
+      {
+        elahmad: "https://streaming.aletejahtv.iq:1937/etejah-live/smil:etejah.smil/playlist.m3u8",
+        logo: "",
+        id: "22",
+        title: "الاتجاه"
+      },
+
+      {
+        elahmad: "http://www.elahmad.com/tv/m3u8/kuwait_tv.m3u8?id=kwtv1",
+        logo: "",
+        id: "23",
+        title: "الكويت"
+      },
+      {
+        elahmad: "http://www.elahmad.com/tv/m3u8/kuwait_tv.m3u8?id=kwtvarabi",
+        logo: "",
+        id: "24",
+        title: "الكويت عربي"
+      },
+      {
+        elahmad: "http://www.elahmad.com/tv/m3u8/kuwait_tv.m3u8?id=kwtvkids",
+        logo: "img/Arbi.jpg",
+        id: "25",
+        title: "الكويت دراما"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/playlist_dvr.m3u8",
+        logo: "img/Arbi.jpg",
+        id: "25",
+        title: "الشرق "
+      },
+
+    ];
+    var results9 = [
+
+      {
+        elahmad: "https://mn-nl.mncdn.com/khalij/khalij/playlist.m3u8",
+        id: "1",
+        title: " الخليج"
+      },
+      {
+        elahmad: "https://media2.streambrothers.com:1936/8106/8106/playlist.m3u8",
+        id: "2",
+        title: "الراي"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/smc1live/smc1.smil/playlist.m3u8",
+        id: "3",
+        title: "الشارقة"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8",
+        id: "4",
+        title: " الشرقية "
+      },
+      {
+        elahmad: "https://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/playlist.m3u8",
+        id: "5",
+        title: " ابو ظبي "
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8",
+        id: "6",
+        title: " الوسطى "
+      },
+      {
+        elahmad: "https://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8",
+        id: "7",
+        title: " 1 دبي "
+      },
+      {
+        elahmad: "https://a-go13.streamtec.xyz/hls/stream.m3u8?Key=LlKaIS0jNjmcRFu9-SBE2w&Expires=1669497129",
+        id: "8",
+        title: " دراما "
+      },
+      {
+        elahmad: "https://trkarb-cdn1-lsi.cdnz.online/hls2/01/00001/mc53s9bj2sil_h/index-v1-a1.m3u8?t=RQKVZGoptIHvQS2mneGMprDXEeBeRUdmOovsWHlRGEI&s=1772553673&e=43200&v=85811260&srv=trkarb-enc1-qlf&i=0.3&sp=0",
+        id: "9",
+        title: " موسيقى "
+      },
+    ];
+    var results6 = [
+      {
+        elahmad: "https://live.al-zahratv.com/live/playlist.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "1000",
+        title: "الزهراء"
+      },
+      {
+        elahmad: "https://media1.livaat.com/AL-RASHEED-HD/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "100",
+        title: "الرشيد"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/inewsiqlive/inewsiq.smil/inewsiqpublish/inewsiq/chunks.m3u8",
+        logo: "img/mqdefault.jpg",
+        id: "101",
+        title: "اي نيوز"
+      },
+      {
+        elahmad: "https://stonecors.herokuapp.com/http://95.216.180.111:1935/live/4/playlist.m3u8",
+        logo: "img/mqdefault.jpg",
+        id: "102",
+        title: "الشرقية نيوز"
+      },
+      {
+        elahmad: "http://ns8.indexforce.com:1935/home/mystream/gmswf.m3u8",
+        logo: "img/mqdefault.jpg",
+        id: "103",
+        title: "الشرقية"
+      },
+      {
+        elahmad: "https://mbnv-video-ingest.akamaized.net/hls/live/2038903/MBNV_ALHURRA_IRAQ_VIDEO_HLS/merge.m3u8",
+        logo: "img/mqdefault.jpg",
+        id: "104",
+        title: "الحرة عراق"
+      },
+      {
+        elahmad: "http://91.134.145.75:10001/Dijlah/index.m3u8",
+        logo: "https://1.bp.blogspot.com/-fBmzy8n9PxE/XZYehQ7kwfI/AAAAAAAACxg/SKJl1y2LM04HYoHpXj-HLatfOYdn4PFYwCLcBGAsYHQ/s147-c/%25D8%25A7%25D8%25A8%25D9%2588%2B%25D8%25B8%25D8%25A8%25D9%258A%2B%25D8%25A7%25D9%2584%25D8%25A7%25D9%2588%25D9%2584%25D9%2589.jpg",
+        id: "1",
+        title: "دجلة"
+      },
+
+      {
+        elahmad: "https://shls-iraq-prod-dub.shahid.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8",
+        logo: "https://1.bp.blogspot.com/-xxt5X8DoFQ0/XZiaKhtpqwI/AAAAAAAAC4w/f_R6sGJMqbkkS5ucYh5xwGe5H61PufygACLcBGAsYHQ/s320/%25D8%25B9%25D8%25B1%25D8%25A7%25D9%2582.jpg",
+        id: "2",
+        title: "mbc iraq"
+      },
+      {
+        elahmad: "https://cdn-unified-hls.streamspot.com/ingest1/6ec6f5ba47/chunklist.m3u8?origin=1",
+        logo: "https://1.bp.blogspot.com/-UkuDvRibkz8/XcBzimm45zI/AAAAAAAADMQ/cguHFb7i0SYdJikb-3WmJQkB_gxXZFTyACLcBGAsYHQ/s200/%25D8%25AF%25D8%25B1%25D8%25A7%25D9%2585%25D8%25A7%2B%25D8%25A8%25D9%2584%25D8%25A7%25D8%25B3.jpg",
+        id: "3",
+        title: "sm"
+      },
+      {
+        elahmad: "https://ghaasiflu.online/Iraq24/index.m3u8",
+        logo: "https://1.bp.blogspot.com/-6skAoT03tvg/XZYfFBZKEAI/AAAAAAAACxo/HYuS_8GL3zwUHloRdL4W1sMtan4kB-RDACLcBGAsYHQ/s147-c/%25D8%25A7%25D8%25A8%25D9%2588%2B%25D8%25B8%25D8%25A8%25D9%258A%2B%25D8%25AF%25D8%25B1%25D8%25A7%25D9%2585%25D8%25A7.jpg",
+        id: "4",
+        title: "24"
+      },
+      {
+        elahmad: "https://5e085b8c1882e.streamlock.net/live/_definst_/19/chunklist_w1985164404.m3u8",
+        logo: "https://1.bp.blogspot.com/-0hxB-uXI-CI/XZiq_vLD9GI/AAAAAAAAC7o/-bSketLegtMTAfblmmtntbXUlAty6spfQCLcBGAsYHQ/s320/%25D8%25A7%25D9%2584%25D8%25B9%25D8%25B1%25D8%25A8%25D9%258A.jpg",
+        id: "5",
+        title: "امام حسين"
+      },
+      {
+        elahmad: "https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/playlist.m3u8?adtv",
+        logo: "https://1.bp.blogspot.com/-bYoE5UvOXGM/XZXxXnz4ZlI/AAAAAAAACqE/dncWypjWX1Udf4GGi-8C_GKYgvZIEqj9wCLcBGAsYHQ/s350/%25D9%2586%25D8%25A7%25D8%25B4%25D9%258A%25D9%2588%25D9%2586%25D8%25A7%25D9%2584.jpg",
+        id: "6",
+        title: "الناشونال"
+      },
+      {
+        elahmad: "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+        logo: "https://1.bp.blogspot.com/-oT3V3bG_9zc/XZXytyDmkgI/AAAAAAAACqQ/Utt9gGGiDIUwjJw5Phty8Bn84lPTRyLNgCLcBGAsYHQ/s350/%25D8%25A7%25D9%2584%25D8%25AC%25D8%25B2%25D9%258A%25D8%25B1%25D8%25A9%2B%25D8%25A7%25D9%2584%25D9%2588%25D8%25AB%25D8%25A7%25D8%25A6%25D9%2582%25D9%258A%25D8%25A9.jpg",
+        id: "7",
+        title: "الجزيرة الوثائقية"
+      },
+      {
+        elahmad: "https://sd343444.vodu.store:3356/live/Alghadeer/tracks-v1a1/mono.m3u8",
+        logo: "https://1.bp.blogspot.com/-iycphPXzViU/XZnILoY6xCI/AAAAAAAAC9k/4lHrkOrr0Sg23d5QWXru8hQc2DPoy1q6QCLcBGAsYHQ/s320/%25D8%25A7%25D9%2584%25D8%25B9%25D8%25B1%25D8%25A7%25D9%2582%2B%25D8%25A7%25D9%2584%25D8%25A7%25D8%25AE%25D8%25A8%25D8%25A7%25D8%25B1%25D9%258A%25D8%25A9.jpg",
+        id: "8",
+        title: "الغدير"
+      },
+      {
+        elahmad: "http://148.66.130.171:1935/Alahadlive/AlahadTV/playlist.m3u8",
+        logo: "https://1.bp.blogspot.com/-B9q-6m43rqU/XZnnwx-X3TI/AAAAAAAADCI/9D2PR1t6nSMF4MomywtxdTyJoszVpnwdACLcBGAsYHQ/s320/%25D8%25A7%25D9%2584%25D8%25AD%25D8%25B1%25D8%25A9.jpg",
+        id: "9",
+        title: "العهد"
+      },
+      {
+        elahmad: "https://channal-code.herokuapp.com/http://95.216.180.111:1935/live/10/playlist.m3u8",
+        logo: "https://1.bp.blogspot.com/-TxanPCVt1yk/XZnrrfLj8mI/AAAAAAAADCs/g2et3yPMQIgMKcpOpcKlEDZKtSGIqh8wwCLcBGAsYHQ/s147-c/%25D8%25A7%25D9%2584%25D8%25AD%25D9%2588%25D8%25A7%25D8%25B1.jpg",
+        id: "10",
+        title: "الفرات"
+      },
+      {
+        elahmad: "http://51.255.84.28:8081/arrafidaintv/source2/playlist.m3u8",
+        logo: "https://1.bp.blogspot.com/-u0fqIQdNDcA/XeakbkRLD2I/AAAAAAAADNo/2raP-j-SJgUWFQtfU0z6xqTIV7d8T-hHQCLcBGAsYHQ/s200/%25D9%2582%25D8%25B7%25D8%25B1.jpg",
+        id: "11",
+        title: "الرافدين"
+      },
+      {
+        elahmad: "http://streaming.aletejahtv.iq:1935/etejah-newLive/smil:etejahNew.smil/playlist.m3u8",
+        logo: "https://1.bp.blogspot.com/-WPqib26u98w/XZnHuj8h8QI/AAAAAAAAC9c/37oJ-yVXnSQdZJzZGApt2VY6yfbBsN3uACLcBGAsYHQ/s147-c/%25D8%25AD%25D9%2584%25D8%25A8%2B%25D8%25A7%25D9%2584%25D9%258A%25D9%2588%25D9%2585.jpg",
+        id: "12",
+        title: "الاتجاه"
+      },
+      {
+        elahmad: "https://channal-code.herokuapp.com/http://95.216.180.111:1935/live/1/playlist.m3u8",
+        logo: "https://1.bp.blogspot.com/-UqEr9Po85S8/XZndOuHgFiI/AAAAAAAADAE/c-cf5ru8j1QtS0ouKf-6gesRwVG2xQ9nwCLcBGAsYHQ/s147-c/%25D8%25A7%25D9%2584%25D8%25AA%25D9%2584%25D9%2581%25D8%25B2%25D9%258A%25D9%2588%25D9%2586%2B%25D8%25A7%25D9%2584%25D8%25B9%25D8%25B1%25D8%25A8%25D9%258A.jpg",
+        id: "13",
+        title: "افاق"
+      },
+      {
+        elahmad: "http://38.96.175.40:1935/liveTrans/ngrp:channel23_all/playlist.m3u8",
+        logo: "https://1.bp.blogspot.com/-xuv23j_66o4/XZnqRBXsKAI/AAAAAAAADCc/GIx_wJzLqtw-U_9jqfdtynU-HkOynPYbQCLcBGAsYHQ/s147-c/%25D8%25A7%25D9%2584%25D8%25AC%25D8%25B2%25D9%258A%25D8%25B1%25D8%25A9%2B%25D9%2585%25D8%25A8%25D8%25A7%25D8%25B4%25D8%25B1.jpg",
+        id: "14",
+        title: "المعارف"
+      },
+      {
+        elahmad: "http://95.216.180.111:1935/live/115/playlist.m3u8",
+        logo: "https://1.bp.blogspot.com/-NGMQLe903w8/XZXnetWP7XI/AAAAAAAACoM/l_AMuuTMBqELtXN9FkrF6AWVb4dUIfhBgCLcBGAsYHQ/s350/bc%2B3.jpg",
+        id: "15",
+        title: "العراقية"
+      },
+      {
+        elahmad: "https://dacastmmd.mmdlive.lldns.net/dacastmmd/573db53ae58b429c8ec4d1d9563ab60f/chunklist_b4628000.m3u8",
+        logo: "https://1.bp.blogspot.com/-9uyoFjKehnw/XZirXTBB71I/AAAAAAAAC7w/Druc8letVLcsANOTW14RDfWUu2w0kIFygCLcBGAsYHQ/s147-c/%25D8%25A7%25D9%2584%25D9%2583%25D9%2588%25D9%258A%25D8%25AA%2B2.jpg",
+        id: "15",
+        title: "الانوار"
+      },
+      {
+        elahmad: "https://cllive.itworkscdn.net/onetvlive/token=nva=1662827588~dirs=1~hash=0b7cab337d263ff4d778d/onetv.smil/playlist.m3u8",
+        logo: "https://rotana.net/triAssets/themes/TriTheme/images/channels/cinema-egypt.png?v=3",
+        id: "16",
+        title: "one"
+      },
+      {
+        elahmad: "https://www.dailymotion.com/cdn/live/video/x74wje5.m3u8?sec=JQSUQnktph9otepPVoraRwtvUh5YfpV0bjQTBdaXq-gjPN7QtqCt9397QClA6wJVCJDAUcwK2kIimebk0wPPYg&dmTs=319945&dmV1st=D86C11A89CE5DC79C4D5CC37AFB7922A",
+        logo: "https://rotana.net/triAssets/themes/TriTheme/images/channels/cinema.png",
+        id: "17",
+        title: "الان"
+      },
+      {
+        elahmad: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8",
+        logo: "https://rotana.net/triAssets/themes/TriTheme/images/channels/classic.png",
+        id: "18",
+        title: "المانيا"
+      },
+      {
+        elahmad: "https://stonecors.herokuapp.com/https://rt-arb.rttv.com/live/rtarab/playlist.m3u8",
+        logo: "https://rotana.net/triAssets/themes/TriTheme/images/channels/khalijiat.png",
+        id: "19",
+        title: "روسيا"
+      }];
+    var results7 = [
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCrj5BGAhtWxDfqbza9T9hqA&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "1",
+        title: "الحدث"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UC5h9SokuzgNiebEOzU2BHoA&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "2",
+        title: " العراقية اخبار"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "3",
+        title: "الجزيرة"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "4",
+        title: "العربية"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCIJXOvggjKtCagMfxvcCzAA&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "5",
+        title: "الامارات"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCRJUVYt9gjg8MnlGacySUdg&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "6",
+        title: "الشرق"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UC58wpgxE2FOA_huW0qJzsEw&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "7",
+        title: "عراق 24 "
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCdTyuXgmJkG_O8_75eqej-w&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "8",
+        title: "فرنسا"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UC30ditU5JI16o5NbFsHde_Q&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "9",
+        title: "المانيا"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCJxL0pXBwT0uodwUx9U2Fvg&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "10",
+        title: "الغد"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "11",
+        title: "الشرقية اخبار"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCycsufgd-DRZTP9oBwo8rCQ&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "12",
+        title: "التغيير"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCLaJbSWEyamrbyiLWCXL8AA&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "13",
+        title: "الميادين"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCr-v8grH60uKoWuNzgWR8gg&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "14",
+        title: "دجله"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UC6s4eLQAMHZtf3Or4sKV5Tw&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "15",
+        title: "عمان"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UC9X_obpHELF92vvFNtcdXFA&autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "16",
+        title: "الكويت"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCWnBTuzUUDpKhJPGuDQMynA&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "17",
+        title: "المشهد"
+      },
+      {
+        elahmad: "https://www.youtube.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&amp;rel=0&amp;autoplay=1",
+        logo: "img/Kk.jpg",
+        id: "18",
+        title: "one news"
+      },
+    ];
+    var results1 = [
+
+      {
+        elahmad: "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+        id: "1",
+        title: "الجزيرة"
+      },
+      {
+        elahmad: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8",
+        id: "2",
+        title: "المانيا"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+        id: "3",
+        title: "الشرق 1"
+      },
+      {
+        elahmad: "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
+        id: "4",
+        title: "الشرق 2"
+      },
+      {
+        elahmad: "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8",
+        id: "5",
+        title: "عمان"
+      },
+      {
+        elahmad: "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv_enc/national_geo/national_geo_hls_nd/index.m3u8",
+        id: "6",
+        title: "نشينال"
+      },
+      {
+        elahmad: "https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8",
+        id: "7",
+        title: "كويت"
+      },
+    ];
+    var results3 = [
+
+      {
+        "id": 1,
+        "title": "Al Quran Al Kareem",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=qoran_tv&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/qorantv.jpg?v=6"
+      },
+      {
+        "id": 2,
+        "title": "Al Sunnah (medina)",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=sunna_tv&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "Saudi Sunnah ARB",
+        "tvname": "Saudi Sunnah ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/sunaa.jpg?v=6"
+      },
+      {
+        "id": 3,
+        "title": "Saudi Tv 1",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=saudi_tv&t=6449919ea18df51ad7af89267bc19859",
+        "tvlanguage": "",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/saudi/saudi_1.jpg?v=6"
+      },
+      {
+        "id": 4,
+        "title": "Sbc ",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=sbc_tv&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "SBC",
+        "tvname": "SBC",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/sbc_saudi.jpg?v=6"
+      },
+      {
+        "id": 5,
+        "title": "Thikrayat Tv",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=saudi_thikrayat&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/thikrayat_tv.jpg?v=6"
+      },
+      {
+        "id": 6,
+        "title": "Al Ekhbariya",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=saudi_ekhbariya&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/saudi/saudi_alekhbariya.jpg?v=6"
+      },
+      {
+        "id": 7,
+        "title": "Ksa Sport 1",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=saudi_sport1&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/saudi/saudisport1.jpg?v=6"
+      },
+      {
+        "id": 8,
+        "title": "Ksa Sport 2",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=saudi_sport2&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/saudi/saudisport2.jpg?v=6"
+      },
+      {
+        "id": 9,
+        "title": "Ahl Alquran Tv",
+        "elahmad": "https://ahlualquran.tv:25463/live/ahlutv/live-tv/1.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/ahl_alquran.jpg?v=6"
+      },
+      {
+        "id": 10,
+        "title": "Al Khalij",
+        "elahmad": "https://mn-nl.mncdn.com/khalij/khalij/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_khalij.jpg?v=6"
+      },
+      {
+        "id": 11,
+        "title": "Mawada Tv",
+        "elahmad": "https://live.elahmad.net/http://82.212.74.98:8000/live/7821.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mawadatv.jpg?v=6"
+      },
+      {
+        "id": 12,
+        "title": "Iqraa",
+        "elahmad": "https://jmc-live.ercdn.net/iqraa/iqraa.m3u8",
+        "tvid": "Iqraa",
+        "tvname": "Iqraa",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/iqraa_tv.jpg?v=6",
+        "tvgroup": "Religious"
+      },
+      {
+        "id": 13,
+        "title": "Iqraa Europe Africa",
+        "elahmad": "https://jmc-live.ercdn.net/iqraaeurope/iqraaeurope.m3u8",
+        "tvlanguage": "English",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/iqraa_international.jpg?v=6",
+        "tvgroup": "Religious"
+      },
+      {
+        "id": 14,
+        "title": "Makkah Tv",
+        "elahmad": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/makkahtv.jpg?v=6"
+      },
+      {
+        "id": 15,
+        "title": "Asharq",
+        "elahmad": "https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/playlist_dvr.m3u8",
+        "tvid": "Asharq.sa",
+        "tvname": "Asharq",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/asharq_tv.jpg?v=6",
+        "tvgroup": "Business"
+      },
+      {
+        "id": 16,
+        "title": "Rotana Cinema Hd",
+        "elahmad": "https://shls-masr2-ak.akamaized.net/out/v1/c39c0ecbcbdb46e890e91106776397a8/index.m3u8",
+        "tvid": "RotanaCinemaHD.sa",
+        "tvname": "Rotana Cinema HD",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/rotana_cinema.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 17,
+        "title": "Rotana Cinema Hd Ksa",
+        "elahmad": "https://al-ekhbaria-prod-dub.shahid.net/out/v1/6cee1c57ea7841e697eb15cefc98e0a6/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/rotana_cinema.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 18,
+        "title": "Rotana Classic Hd",
+        "elahmad": "https://al-ekhbaria-prod-dub.shahid.net/out/v1/4eebed211c8441228321b4f67a46c5a5/index.m3u8",
+        "tvid": "Rotana Classic ARB",
+        "tvname": "Rotana Classic ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/rotana_classic.jpg?v=6"
+      },
+      {
+        "id": 19,
+        "title": "Rotana Khalijia Hd",
+        "elahmad": "https://shls-masr2-ak.akamaized.net/out/v1/a639fd49db684f1b8c063d398101a888/index.m3u8",
+        "tvid": "Rotana Khalijiah",
+        "tvname": "Rotana Khalijiah",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/rotana_khlijia.jpg?v=6",
+        "tvgroup": "Music"
+      },
+      {
+        "id": 20,
+        "title": "Rotana Kids",
+        "elahmad": "https://shls-masr2-ak.akamaized.net/out/v1/df6e0eb3cdc4410b98209aafc8677cef/index.m3u8",
+        "tvid": "RotanaKids.sa",
+        "tvname": "Rotana Kids",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/rotana_kids.jpg?v=6",
+        "tvgroup": "Kids"
+      },
+      {
+        "id": 21,
+        "title": "Rotana+ Hd",
+        "elahmad": "https://al-ekhbaria-prod-dub.shahid.net/out/v1/1fc6103458be480b96e6a574b00fe1c0/index.m3u8",
+        "tvid": "RotanaPlus.sa",
+        "tvname": "Rotana+",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/rotana_hd.jpg?v=6"
+      },
+      {
+        "id": 22,
+        "title": "Alwaqe Tv",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UCbnHOTI-v-xp9MBdp57JsJw&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alwaqetv.jpg?v=6"
+      },
+      {
+        "id": 23,
+        "title": "Ktv 1",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtv1&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTV 1 ARB",
+        "tvname": "KTV 1 ARB",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_1.jpg?v=6"
+      },
+      {
+        "id": 24,
+        "title": "Ktv 2",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtv2&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTV 2 ARB",
+        "tvname": "KTV 2 ARB",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_2.jpg?v=6"
+      },
+      {
+        "id": 25,
+        "title": "Ktv Al Majlis",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtvmajlis&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTVAlMajlis.kw",
+        "tvname": "KTV Al Majlis",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_almjles.jpg?v=6"
+      },
+      {
+        "id": 26,
+        "title": "Ktv Al Qurain",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtvqurain&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTVAlQurain.kw",
+        "tvname": "KTV Al Qurain",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_plus.jpg?v=6"
+      },
+      {
+        "id": 27,
+        "title": "Ktv Arabe",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtvarabi&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTV.kw",
+        "tvname": "KTV",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_arabe.jpg?v=6"
+      },
+      {
+        "id": 28,
+        "title": "Ktv Ethraa",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtvethraa&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTVEthraa.kw",
+        "tvname": "KTV Ethraa",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_ethraa.jpg?v=6"
+      },
+      {
+        "id": 29,
+        "title": "Ktv Khallik Bilbait",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtvkids&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTVKhallikBilbait.kw",
+        "tvname": "KTV Khallik Bilbait",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_kids.jpg?v=6"
+      },
+      {
+        "id": 30,
+        "title": "Ktv Sport",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtvsports&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTV Sport ARB",
+        "tvname": "KTV Sport ARB",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_sport.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 31,
+        "title": "Ktv Sport Plus",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=kwtvsportsplus&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "KTVSportPlus.kw",
+        "tvname": "KTV Sport Plus",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kwtv_sport_plus.jpg?v=6"
+      },
+      {
+        "id": 32,
+        "title": "Al-bawadi",
+        "elahmad": "https://gulfsat.cdn.easybroadcast.fr/live/Al-Bawadi_abr/playlist.m3u8",
+        "tvid": "AlBawadi.kw",
+        "tvname": "Al-Bawadi",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/bawaditv.jpg?v=6"
+      },
+      {
+        "id": 33,
+        "title": "Al-sabah",
+        "elahmad": "https://gulfsat.cdn.easybroadcast.fr/live/Al-Sabah_abr/playlist.m3u8",
+        "tvid": "AlSabah.kw",
+        "tvname": "Al-Sabah",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alsabahtv.jpg?v=6"
+      },
+      {
+        "id": 34,
+        "title": "Al-shahed",
+        "elahmad": "https://gulfsat.cdn.easybroadcast.fr/abr_live/Al-Shahed/playlist.m3u8",
+        "tvid": "AlShahed.kw",
+        "tvname": "Al-Shahed",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alshahed_tv.jpg?v=6"
+      },
+      {
+        "id": 35,
+        "title": "Alrai Tv",
+        "elahmad": "https://media2.streambrothers.com:1936/8106/8106/playlist.m3u8",
+        "tvid": "AlraiTV.kw",
+        "tvname": "Alrai TV",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alraitv.jpg?v=6"
+      },
+      {
+        "id": 36,
+        "title": "Atv",
+        "elahmad": "https://gulfsat.cdn.easybroadcast.fr/live/Aladalah_abr/playlist.m3u8",
+        "tvid": "atv.kw",
+        "tvname": "atv",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/atvkuwait.jpg?v=6"
+      },
+      {
+        "id": 37,
+        "title": "Funoon",
+        "elahmad": "https://gulfsat.cdn.easybroadcast.fr/live/FunoonHd_abr/playlist.m3u8",
+        "tvid": "Funoon.kw",
+        "tvname": "Funoon",
+        "tvcountry": "KW",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/funoon.jpg?v=6"
+      },
+      {
+        "id": 38,
+        "title": "Marina Tv",
+        "elahmad": "https://gulfsat.cdn.easybroadcast.fr/abr_live/MarinaTv/live/MarinaTv_720p/playlist.m3u8",
+        "tvid": "MarinaTV.kw",
+        "tvname": "Marina TV",
+        "tvcountry": "KW",
+        "tvlogo": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Marinatv_logo_2015.png"
+      },
+      {
+        "id": 39,
+        "title": "Scope Tv",
+        "elahmad": "https://gulfsat.cdn.easybroadcast.fr/live/Scope_abr/playlist.m3u8",
+        "tvid": "ScopeTV.kw",
+        "tvname": "Scope TV",
+        "tvcountry": "KW",
+        "tvlogo": "https://i5.satexpat.com/cha/kw/scope_95x84.gif"
+      },
+      {
+        "id": 40,
+        "title": "Sharjah Tv",
+        "elahmad": "https://svs.itworkscdn.net/smc1live/smc1.smil/playlist.m3u8",
+        "tvid": "Sharjah TV ARB",
+        "tvname": "Sharjah TV ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_shariqah.jpg?v=6"
+      },
+      {
+        "id": 41,
+        "title": "Sharjah 2",
+        "elahmad": "https://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/sharjahtv2.jpg?v=6"
+      },
+      {
+        "id": 42,
+        "title": "Sharqiya From Kalba Tv",
+        "elahmad": "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8",
+        "tvid": "Sharqiya from Kalba ARB",
+        "tvname": "Sharqiya from Kalba ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_sharjah_kalba.jpg?v=6"
+      },
+      {
+        "id": 43,
+        "title": "Sharjah Sport",
+        "elahmad": "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8",
+        "tvid": "Sharjah Sports HD ARB",
+        "tvname": "Sharjah Sports HD ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_sharjah_sport.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 44,
+        "title": "Abu Dhabi Drama",
+        "elahmad": "https://admdn5.cdn.mangomolo.com/drama/smil:drama.stream.smil/playlist.m3u8",
+        "tvid": "Abu Dhabi Drama ARB",
+        "tvname": "Abu Dhabi Drama ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/abu_dhabi_drama.jpg?v=6"
+      },
+      {
+        "id": 45,
+        "title": "Abu Dhabi Sports 1",
+        "elahmad": "https://admdn1.cdn.mangomolo.com/adsports1/smil:adsports1.stream.smil/playlist.m3u8",
+        "tvid": "Abu Dhabi Sports 1 ARB",
+        "tvname": "Abu Dhabi Sports ARB",
+        "tvlogo": "https://i.imgur.com/lKl2wZH.png",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 46,
+        "title": "Abu Dhabi Sports 2",
+        "elahmad": "https://admdn5.cdn.mangomolo.com/adsports2/smil:adsports2.stream.smil/playlist.m3u8",
+        "tvid": "Abu Dhabi Sports 2 ARB",
+        "tvname": "Abu Dhabi Sports 2 ARB",
+        "tvlogo": "https://i.imgur.com/9q8gFsq.png",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 47,
+        "title": "Abu Dhabi Sports 3",
+        "elahmad": "https://admdn3.cdn.mangomolo.com/adsports3/smil:adsports3.stream.smil/playlist.m3u8",
+        "tvid": "Abu Dhabi Sports 3 ARB",
+        "tvname": "Abu Dhabi Sports 3 ARB",
+        "tvlogo": "https://i.imgur.com/U6XDpXY.png",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 48,
+        "title": "Abu Dhabi Tv",
+        "elahmad": "https://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/playlist.m3u8",
+        "tvid": "Abu Dhabi TV ARB",
+        "tvname": "Abu Dhabi 1 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/abudhabitv.jpg?v=6"
+      },
+      {
+        "id": 49,
+        "title": "Al Aan Tv",
+        "elahmad": "https://elahmad.ipslow.com/tv188_www.elahmad.com_alaan_tv/index.m3u8?token=afdcadf92fa55d40ccf00e4085da61b6b3aad429-9b864499506eea16e4cb5febeca6be29-1677851052-1677840252",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alaan.jpg?v=6"
+      },
+      {
+        "id": 50,
+        "title": "3eesh Al Aan Tv",
+        "elahmad": "https://streaming.3eeshalaan.net/AAAFinalFeed/AlAanFeed_live.m3u8",
+        "tvlogo": "https://www.3eeshalaan.net/wp-content/themes/alaan-child-3eesh/assets/img/logo.png"
+      },
+      {
+        "id": 51,
+        "title": "Al Arabiya",
+        "elahmad": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+        "tvid": "Al Arabiya ARB",
+        "tvname": "Al Arabiya ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alarabiya.jpg?v=6"
+      },
+      {
+        "id": 52,
+        "title": "Al Arabiya Al Hadath",
+        "elahmad": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+        "tvid": "Al Arabiya Al Hadath ARB",
+        "tvname": "Al Arabiya Al Hadath ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_arabiya_alhadath.jpg?v=6"
+      },
+      {
+        "id": 53,
+        "title": "Al Arabiya Al Hadath",
+        "elahmad": "https://www.youtube.com/channel/UCrj5BGAhtWxDfqbza9T9hqA",
+        "tvid": "Al Arabiya Al Hadath ARB",
+        "tvname": "Al Arabiya Al Hadath ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_arabiya_alhadath.jpg?v=6"
+      },
+      {
+        "id": 54,
+        "title": "Al Dhafra Tv",
+        "elahmad": "https://dcunilive62-lh.akamaihd.net/i/dclive_1@783592/master.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aldafrah_tv.jpg?v=6"
+      },
+      {
+        "id": 55,
+        "title": "Alwousta Tv",
+        "elahmad": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alwousta.jpg?v=6"
+      },
+      {
+        "id": 56,
+        "title": "Cartoon Network Arabic",
+        "elahmad": "https://live.elahmad.net/https://shls-cartoon-net-prod-dub.shahid.net/out/v1/dc4aa87372374325a66be458f29eab0f/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/CartoonNetwork.jpg?v=6",
+        "tvgroup": "Kids"
+      },
+      {
+        "id": 57,
+        "title": "Dubai One",
+        "elahmad": "https://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8",
+        "tvid": "Dubai One ARB",
+        "tvname": "Dubai One ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_one.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 58,
+        "title": "Dubai Racing",
+        "elahmad": "https://dmisvthvll.cdn.mangomolo.com/events/smil:events.smil/playlist.m3u8",
+        "tvid": "Dubai Racing ARB",
+        "tvname": "Dubai Racing ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_racing.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 59,
+        "title": "Dubai Racing 2",
+        "elahmad": "https://dmithrvll.cdn.mangomolo.com/dubairacing/smil:dubairacing.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_racing.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 60,
+        "title": "Dubai Racing 3",
+        "elahmad": "https://dmithrvll.cdn.mangomolo.com/dubaimubasher/smil:dubaimubasher.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_racing.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 61,
+        "title": "Dubai Sports 1",
+        "elahmad": "https://dmitnthvll.cdn.mangomolo.com/dubaisports/smil:dubaisports.smil/index.m3u8",
+        "tvid": "Dubai Sports 1 ARB",
+        "tvname": "Dubai Sports 1 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_sports.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 62,
+        "title": "Dubai Sports 2",
+        "elahmad": "https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/index.m3u8",
+        "tvid": "Dubai Sports 2 ARB",
+        "tvname": "Dubai Sports 2 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_sports.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 63,
+        "title": "Dubai Sports 3",
+        "elahmad": "https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8",
+        "tvid": "Dubai Sports 3 ARB",
+        "tvname": "Dubai Sports 3 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_sports.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 64,
+        "title": "Dubai Tv",
+        "elahmad": "https://dmisxthvll.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/playlist.m3u8",
+        "tvid": "Dubai TV ARB",
+        "tvname": "Dubai TV ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubai_tv.jpg?v=6"
+      },
+      {
+        "id": 65,
+        "title": "Dubai Zaman",
+        "elahmad": "https://dmiffthvll.cdn.mangomolo.com/dubaizaman/smil:dubaizaman.stream.smil/playlist.m3u8",
+        "tvid": "Etisalat Dubai Zaman TV ARB",
+        "tvname": "Etisalat Dubai Zaman TV ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dubaizaman.jpg?v=6"
+      },
+      {
+        "id": 66,
+        "title": "Noor Dubai",
+        "elahmad": "https://dmiffthvll.cdn.mangomolo.com/noordubaitv/smil:noordubaitv.smil/chunklist.m3u8",
+        "tvid": "Noor Dubai ARB",
+        "tvname": "Noor Dubai ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/noor_dubai.jpg?v=6"
+      },
+      {
+        "id": 67,
+        "title": "Sama Dubai",
+        "elahmad": "https://dmieigthvll.cdn.mgmlcdn.com/samadubaiht/smil:samadubai.stream.smil/playlist.m3u8",
+        "tvid": "Sama Dubai ARB",
+        "tvname": "Sama Dubai ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/sama_dubai.jpg?v=6"
+      },
+      {
+        "id": 68,
+        "title": "Emarat Tv",
+        "elahmad": "https://admdn3.cdn.mangomolo.com/emarat/smil:emarat.stream.smil/playlist.m3u8",
+        "tvid": "Al Emarat TV ARB",
+        "tvname": "Al Emarat TV ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/abudhabi_alemarat.jpg?v=6"
+      },
+      {
+        "id": 69,
+        "title": "Majid Tv",
+        "elahmad": "https://admdn5.cdn.mangomolo.com/majid/smil:majid.stream.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/majid_tv.jpg?v=6"
+      },
+      {
+        "id": 70,
+        "title": "Mbc",
+        "elahmad": "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/84ab37e99d6e4b16b33c6600f94f6ccb/index.m3u8",
+        "tvid": "MBC 1 ARB",
+        "tvname": "MBC 1 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc1.jpg?v=6"
+      },
+      {
+        "id": 71,
+        "title": "Mbc 2",
+        "elahmad": "https://live.elahmad.net/https://shls-mbc2-prod-dub.shahid.net/out/v1/b4befe19798745fe986f5a9bfba62126/index.m3u8",
+        "tvid": "MBC",
+        "tvname": "MBC 2 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc2.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 72,
+        "title": "Mbc 3",
+        "elahmad": "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/d5bbe570e1514d3d9a142657d33d85e6/index.m3u8",
+        "tvid": "MBC 3 ARB",
+        "tvname": "MBC 3 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc3.jpg?v=6"
+      },
+      {
+        "id": 73,
+        "title": "Mbc 4",
+        "elahmad": "https://shls-masr-ak.akamaized.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8",
+        "tvid": "MBC 4 ARB",
+        "tvname": "MBC 4 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc4.jpg?v=6"
+      },
+      {
+        "id": 74,
+        "title": "Mbc 5",
+        "elahmad": "https://shls-masr2-ak.akamaized.net/out/v1/2720564b6a4641658fdfb6884b160da2/index.m3u8",
+        "tvid": "MBC 5 ARB",
+        "tvname": "MBC 5 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc5.jpg?v=6"
+      },
+      {
+        "id": 75,
+        "title": "Mbc Action",
+        "elahmad": "https://live.elahmad.net/https://shls-mbcaction-prod-dub.shahid.net/out/v1/68dd761538e5460096c42422199d050b/index.m3u8",
+        "tvid": "MBC Action ARB",
+        "tvname": "MBC Action ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_action.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 76,
+        "title": "Mbc Bollywood",
+        "elahmad": "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/a79c9d7ef2a64a54a64d5c4567b3462a/index.m3u8",
+        "tvid": "MBC Bollywood ARB",
+        "tvname": "MBC Bollywood ARB",
+        "tvlogo": "https://upload.wikimedia.org/wikipedia/commons/4/40/MBC_Bollywood_TV_Channel_Logo.png",
+        "tvgroup": "Entertainment"
+      },
+      {
+        "id": 77,
+        "title": "Mbc Drama",
+        "elahmad": "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/ce0f0762d89e4394a856c5fd13e43645/index.m3u8",
+        "tvid": "MBC Drama ARB",
+        "tvname": "MBC Drama ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_drama.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 78,
+        "title": "Mbc Drama Plus",
+        "elahmad": "https://shls-masr2-ak.akamaized.net/out/v1/97ca0ce6fc6142f4b14c0a694af59eab/index.m3u8",
+        "tvid": "MBCDramaPlus.ae",
+        "tvname": "MBC Drama Plus ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_drama_plus.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 79,
+        "title": "Mbc Iraq",
+        "elahmad": "https://shls-iraq-prod-dub.shahid.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8",
+        "tvid": "",
+        "tvname": "MBC Iraq",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_iraq.jpg?v=6"
+      },
+      {
+        "id": 80,
+        "title": "Mbc Masr 1",
+        "elahmad": "https://shls-masr-prod-dub.shahid.net/out/v1/b7093401da27496797a8949de23f4578/index.m3u8",
+        "tvid": "",
+        "tvname": "MBC Masr 1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_masr.jpg?v=6"
+      },
+      {
+        "id": 81,
+        "title": "Mbc Masr 2",
+        "elahmad": "https://shls-masr2-ak.akamaized.net/out/v1/f683685242b549f48ea8a5171e3e993a/index.m3u8",
+        "tvid": "",
+        "tvname": "MBC Masr 2",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_masr2.jpg?v=6"
+      },
+      {
+        "id": 82,
+        "title": "Mbc Max",
+        "elahmad": "https://live.elahmad.net/https://shls-mbcmax-prod-dub.shahid.net/out/v1/13815a7cda864c249a88c38e66a2e653/index.m3u8",
+        "tvid": "MBC Max ARB",
+        "tvname": "MBC Max ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc-max.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 83,
+        "title": "Mbc Persia",
+        "elahmad": "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/bdc7cd0d990e4c54808632a52c396946/index.m3u8",
+        "tvlanguage": "Persian",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_persia.jpg?v=6"
+      },
+      {
+        "id": 84,
+        "title": "National Geographic Abu Dhabi",
+        "elahmad": "https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/playlist.m3u8",
+        "tvid": "National Geographic Abu Dhabi AR ARB",
+        "tvname": "National Geographic Abu Dhabi AR ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/national_geographic.jpg?v=6"
+      },
+      {
+        "id": 85,
+        "title": "Yas",
+        "elahmad": "https://admdn1.cdn.mangomolo.com/yastv/smil:yastv.stream.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/yastv.jpg?v=6"
+      },
+      {
+        "id": 86,
+        "title": "Peace Tv English",
+        "elahmad": "http://199.223.252.162:8032/english_adaptive/index.m3u8",
+        "tvlanguage": "English",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/peacetv.jpg?v=6",
+        "tvgroup": "Religious"
+      },
+      {
+        "id": 87,
+        "title": "Al Jazeera Arabic",
+        "elahmad": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aljazeera.jpg?v=6"
+      },
+      {
+        "id": 88,
+        "title": "Al Jazeera Documentary",
+        "elahmad": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aljazeera_documentaire.jpg?v=6"
+      },
+      {
+        "id": 89,
+        "title": "Al Jazeera English",
+        "elahmad": "https://live-hls-web-aje.getaj.net/AJE/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_jazeera_english.jpg?v=6"
+      },
+      {
+        "id": 90,
+        "title": "Al Jazeera Mubasher",
+        "elahmad": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aljazeera_mubasher.jpg?v=6"
+      },
+      {
+        "id": 91,
+        "title": "Al Kass Sports 1",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=alkass1&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alkass_1.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 92,
+        "title": "Al Kass Sports 2",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=alkass2&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alkass_2.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 93,
+        "title": "Al Kass Sports 3",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=alkass3&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alkass_3.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 94,
+        "title": "Al Kass Sports 4",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=alkass4&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alkass_4.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 95,
+        "title": "Al Kass Sports 5",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=alkass5&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alkass_5.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 96,
+        "title": "Al Kass Online",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=alkassonline&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alkassonline.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 97,
+        "title": "Al Rayyan",
+        "elahmad": "https://svs.itworkscdn.net/alrayyanlive/alrayyan.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alrayyan_tv.jpg?v=6"
+      },
+      {
+        "id": 98,
+        "title": "Al Rayyan Al Qadeem",
+        "elahmad": "https://svs.itworkscdn.net/alrayyanqadeemlive/alrayyanqadeem.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alrayyan_alqadeem.jpg?v=6"
+      },
+      {
+        "id": 99,
+        "title": "Qatar Tv",
+        "elahmad": "https://qatartv.akamaized.net/hls/live/2026573/qtv1/master.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/qatartv.jpg?v=6"
+      },
+      {
+        "id": 100,
+        "title": "Qatar Tv 2",
+        "elahmad": "https://qatartv.akamaized.net/hls/live/2026574/qtv2/master.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/qatartv-two.jpg?v=6"
+      },
+      {
+        "id": 101,
+        "title": "Bahrain Quran",
+        "elahmad": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/bahrain_quaran.jpg?v=6"
+      },
+      {
+        "id": 102,
+        "title": "Bahrain Tv",
+        "elahmad": "https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/bahraintv.jpg?v=6"
+      },
+      {
+        "id": 103,
+        "title": "Bahrain International",
+        "elahmad": "https://5c7b683162943.streamlock.net/live/ngrp:bahraininternational_all/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/bahrain_international.jpg?v=6"
+      },
+      {
+        "id": 104,
+        "title": "Bahrain Sports 1",
+        "elahmad": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/bahrain_sport.jpg?v=6"
+      },
+      {
+        "id": 105,
+        "title": "Bahrain Sports 2",
+        "elahmad": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/bahrain_sport_2.jpg?v=6"
+      },
+      {
+        "id": 106,
+        "title": "Al Istiqama Tv",
+        "elahmad": "https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alistiqama.jpg?v=6"
+      },
+      {
+        "id": 107,
+        "title": "Oman Sport",
+        "elahmad": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8",
+        "tvid": "Oman Sport ARB",
+        "tvname": "Oman Sport ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/oman_sport.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 108,
+        "title": "Oman Tv",
+        "elahmad": "https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/oman_tv.jpg?v=6"
+      },
+      {
+        "id": 109,
+        "title": "Oman Tv Cultural",
+        "elahmad": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/omantv_cultural.jpg?v=6"
+      },
+      {
+        "id": 110,
+        "title": "Oman Tv Mubashir",
+        "elahmad": "https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/oman_live.jpg?v=6"
+      },
+      {
+        "id": 111,
+        "title": "Al Fath Tv",
+        "elahmad": "https://alfat7-tv.com:5443/LiveApp/streams/620557409296623865738787.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alfathtv.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 112,
+        "title": "Al Sharq",
+        "elahmad": "https://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/elsharqtv.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 113,
+        "title": "Mbc Masr 1",
+        "elahmad": "https://shls-masr-prod-dub.shahid.net/out/v1/b7093401da27496797a8949de23f4578/index.m3u8",
+        "tvid": "MBC Masr 1 ARB",
+        "tvname": "MBC Masr 1 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_masr.jpg?v=6"
+      },
+      {
+        "id": 114,
+        "title": "Mbc Masr 2",
+        "elahmad": "https://live.elahmad.net/https://shls-masr2-prod-dub.shahid.net/out/v1/f683685242b549f48ea8a5171e3e993a/index.m3u8",
+        "tvid": "MBC Masr 2 ARB",
+        "tvname": "MBC Masr 2 ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_masr2.jpg?v=6"
+      },
+      {
+        "id": 115,
+        "title": "Mekameleen Tv",
+        "elahmad": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mekameleentv.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 116,
+        "title": "Watan Tv",
+        "elahmad": "https://cdg8.edge.technocdn.com/watantv/live/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/watanegypt.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 117,
+        "title": "Cbc ",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UCUHq39HXLyAjjMPIjsNRLpw&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/cbc.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 118,
+        "title": "Cbc Extra ",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UC65F33K2cXk9hGDbOQYhTOw&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/CBCeXtra.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 119,
+        "title": "Cbc Drama",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UC6vnBggs5mkGu7dMaGso_rw&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/CBCDrama.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 120,
+        "title": "Cbc Sofra",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UC--UtxrU7FWNCp0l7AG9EIw&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/cbc_sofra.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 121,
+        "title": "Al Araby Tv",
+        "elahmad": "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alaraby_tv.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 122,
+        "title": "Alkahera Walnas",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UCzWdc0aUo0IDk5ysLrt04hw&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alkaherawalnas.jpg?v=6",
+        "tvgroup": "EGYPT"
+      },
+      {
+        "id": 123,
+        "title": "Libya 218",
+        "elahmad": "https://218tv.akamaized.net/edge/live_3fd9440026a711eca011ed5ece276ef4/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/218tv.jpg?v=6"
+      },
+      {
+        "id": 124,
+        "title": "Libya 218 News",
+        "elahmad": "https://218tv.akamaized.net/edge/live_3982873027cc11ec86950df2beca5773/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/libya218news.jpg?v=6"
+      },
+      {
+        "id": 125,
+        "title": "Tanasuh",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UCRaoHR6b3zViY9QxfgFNntQ&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/tanasuh.jpg?v=6"
+      },
+      {
+        "id": 126,
+        "title": "Jamahiria Tv ",
+        "elahmad": "https://master.starmena-cloud.com/hls/jam.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aljamahiriya.jpg?v=6"
+      },
+      {
+        "id": 127,
+        "title": "Libya Alahrar",
+        "elahmad": "https://video.zidivo.com/live983/GrtjM_FNGC/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/libyaalahrar.jpg?v=6",
+        "tvgroup": "Libya"
+      },
+      {
+        "id": 128,
+        "title": "Libya Wasat",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/kuwait_tv_8.m3u8?id=wasat_lybia&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/wasat_lybia.jpg?v=6",
+        "tvgroup": "Libya"
+      },
+      {
+        "id": 129,
+        "title": "Apna Alblad",
+        "elahmad": "https://master.starmena-cloud.com/hls/abna.m3u8?DVR",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/apna_alblad.jpg?v=6",
+        "tvgroup": "Libya"
+      },
+      {
+        "id": 130,
+        "title": "Salam Libya",
+        "elahmad": "https://b01c02nl.mediatriple.net/videoonlylive/mtiwaxdzdfggbnlive/broadcast_5d1b0969c3188.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/salam_tv_libya.jpg?v=6",
+        "tvgroup": "Libya"
+      },
+      {
+        "id": 131,
+        "title": "February Tv",
+        "elahmad": "https://b01c02nl.mediatriple.net/videoonlylive/mtfknklgwrlive/broadcast_5dc818c793576.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/february_tv.jpg?v=6",
+        "tvgroup": "Libya"
+      },
+      {
+        "id": 132,
+        "title": "Libyas Channel",
+        "elahmad": "https://master.starmena-cloud.com/hls/libyas.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/libyaschannel.jpg?v=6",
+        "tvgroup": "Libya"
+      },
+      {
+        "id": 133,
+        "title": "Libya Alhadath",
+        "elahmad": "https://live.elahmad.net/http://82.212.74.100:8000/live/8103.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/libyaalhadath.jpg?v=6",
+        "tvgroup": "Libya"
+      },
+      {
+        "id": 134,
+        "title": "2m Monde",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/2m_monde/hls_video_ts_tuhawxpiemz257adfc/index.m3u8",
+        "tvid": "2M Monde",
+        "tvname": "2M Monde ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/2m_ma_tv.jpg?v=6"
+      },
+      {
+        "id": 135,
+        "title": "Al Aoula",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_aoula_inter/hls_snrt/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alaoula.jpg?v=6"
+      },
+      {
+        "id": 136,
+        "title": "Al Aoula Laayoune",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_aoula_laayoune/hls_snrt/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/laayoune.jpg?v=6"
+      },
+      {
+        "id": 137,
+        "title": "Al Maghribia",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_maghribia_snrt/hls_snrt/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/almaghribia.jpg?v=6"
+      },
+      {
+        "id": 138,
+        "title": "Arryadia",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arriadia/hls_snrt/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/arriyadia.jpg?v=6",
+        "tvgroup": "Sport"
+      },
+      {
+        "id": 139,
+        "title": "Assadissa",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/assadissa/hls_snrt/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/assadissa.jpg?v=6"
+      },
+      {
+        "id": 140,
+        "title": "Athaqafia",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arrabiaa/hls_snrt/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/attakafiya.jpg?v=6"
+      },
+      {
+        "id": 141,
+        "title": "Tamazight",
+        "elahmad": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/tamazight_tv8_snrt/hls_snrt/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/tamazight.jpg?v=6"
+      },
+      {
+        "id": 142,
+        "title": "M24 Tv",
+        "elahmad": "https://www.m24tv.ma/live/smil:OutStream1.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/maptvnews.jpg?v=6"
+      },
+      {
+        "id": 143,
+        "title": "Medi1 Tv Maghreb",
+        "elahmad": "https://streaming1.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8?DVR",
+        "tvlanguage": "French",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/medi1tv_maghreb.jpg?v=6"
+      },
+      {
+        "id": 144,
+        "title": "Medi1 Tv Arabic",
+        "elahmad": "https://streaming1.medi1tv.com/live/smil:medi1ar.smil/playlist.m3u8?DVR",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/medi1tv_arabic.jpg?v=6"
+      },
+      {
+        "id": 145,
+        "title": "Medi1 Tv Afrique",
+        "elahmad": "https://streaming1.medi1tv.com/live/smil:medi1fr.smil/playlist.m3u8?DVR",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/medi1tv_afrique.jpg?v=6"
+      },
+      {
+        "id": 146,
+        "title": "Télé Maroc",
+        "elahmad": "https://api.new.livestream.com/accounts/27130247/events/8196478/live.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/telemaroc.jpg?v=6"
+      },
+      {
+        "id": 147,
+        "title": "Halab Today Tv",
+        "elahmad": "https://video1.getstreamhosting.com:1936/8320/8320/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/halabtoday.jpg?v=6"
+      },
+      {
+        "id": 148,
+        "title": "Lana Hd Tv",
+        "elahmad": "https://eitc.secure2.footprint.net/egress/chandler/emirates/eitc/m3u8/SDI1-720p.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/lana_syria.jpg?v=6"
+      },
+      {
+        "id": 149,
+        "title": "Lana Plus Tv",
+        "elahmad": "https://eitc.secure2.footprint.net/egress/chandler/emirates/eitc2/m3u8/sdi2-720p.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/lanaplus.jpg?v=6"
+      },
+      {
+        "id": 150,
+        "title": "Noor Al-sham",
+        "elahmad": "http://www.elAhmad.com/tv/m3u8/syria_live_3_tv.m3u8?id=syria_nour&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/nour_elsham.jpg?v=6",
+        "tvgroup": "Religious"
+      },
+      {
+        "id": 151,
+        "title": "Sama Tv",
+        "elahmad": "https://stream.sama-tv.net/hls/samatv.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/sama_tv.jpg?v=6"
+      },
+      {
+        "id": 152,
+        "title": "Spacetoon",
+        "elahmad": "https://streams.spacetoon.com/live/stchannel/smil:livesmil.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/spacetoon.jpg?v=6",
+        "tvgroup": "Kids"
+      },
+      {
+        "id": 153,
+        "title": "Syria Drama",
+        "elahmad": "http://www.elAhmad.com/tv/m3u8/syria_live_3_tv.m3u8?id=syria_drama&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "Syria Drama ARB",
+        "tvname": "Syria Drama ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/syria_drama.jpg?v=6",
+        "tvgroup": "Movies"
+      },
+      {
+        "id": 154,
+        "title": "Syria Channel",
+        "elahmad": "http://www.elAhmad.com/tv/m3u8/syria_live_3_tv.m3u8?id=syria&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "Syria Satellite Channel ARB",
+        "tvname": "Syria Satellite Channel ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/syriatv.jpg?v=6"
+      },
+      {
+        "id": 155,
+        "title": "Syria Tv",
+        "elahmad": "https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/syria_tv.jpg?v=6"
+      },
+      {
+        "id": 156,
+        "title": "Syrian Education Tv",
+        "elahmad": "http://www.elAhmad.com/tv/m3u8/syria_live_3_tv.m3u8?id=syria_edu&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/syrian_education.jpg?v=6",
+        "tvgroup": "Education"
+      },
+      {
+        "id": 157,
+        "title": "Syrian News",
+        "elahmad": "http://www.elAhmad.com/tv/m3u8/syria_live_3_tv.m3u8?id=syria_news&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alikhbaria_syria.jpg?v=6"
+      },
+      {
+        "id": 158,
+        "title": "Elahmad.com",
+        "elahmad": "https://i.imgur.com/N7O42VP.mp4",
+        "tvlogo": "https://i.imgur.com/cuNlrK6.jpg?v=6"
+      },
+      {
+        "id": 159,
+        "title": "Al Ittihad",
+        "elahmad": "https://live.alittihad.tv:444/ittihad/index.m3u8",
+        "tvid": "AlIttihad.lb",
+        "tvname": "Al Ittihad",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alittihad.jpg?v=6"
+      },
+      {
+        "id": 160,
+        "title": "Al Manar",
+        "elahmad": "https://manar.live/iptv/index.m3u8",
+        "tvid": "AlManar.lb",
+        "tvname": "Al Manar",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/almanar.jpg?v=6"
+      },
+      {
+        "id": 161,
+        "title": "Al Mayadeen",
+        "elahmad": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8",
+        "tvid": "AlMayadeen.lb",
+        "tvname": "Al Mayadeen",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/almayadeen.jpg?v=6"
+      },
+      {
+        "id": 162,
+        "title": "Future Tv",
+        "elahmad": "https://futuretv.cdn.mangomolo.com/futuretv/smil:futuretv.smil/master.m3u8",
+        "tvid": "Future TV ARB",
+        "tvname": "Future TV ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/future.jpg?v=6"
+      },
+      {
+        "id": 163,
+        "title": "Lbc International",
+        "elahmad": "https://live.elahmad.net/https://shls-lbci-prod-dub.shahid.net/out/v1/d8cce30036e743318a7f338539689968/index.m3u8",
+        "tvid": "LBCInternational.lb",
+        "tvname": "LBC International",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/lbc_international.jpg?v=6"
+      },
+      {
+        "id": 164,
+        "title": "Nabaa Tv",
+        "elahmad": "https://5dc7d824154d0.streamlock.net/live/Nabaa/playlist.m3u8",
+        "tvid": "NabaaTV.lb",
+        "tvname": "Nabaa TV",
+        "tvlogo": "https://nabaa.tv/wp-content/uploads/2018/07/nabaa-logo-66x116.png"
+      },
+      {
+        "id": 165,
+        "title": "Newvision",
+        "elahmad": "https://master.starmena-cloud.com/hls/newv.m3u8",
+        "tvid": "Newvision.lb",
+        "tvname": "Newvision",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/newvision.jpg?v=6"
+      },
+      {
+        "id": 166,
+        "title": "Tele Liban",
+        "elahmad": "http://www.elAhmad.com/tv/hls/catiacast_1.php?id=tele_liban&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "Tele Liban ARB",
+        "tvname": "Tele Liban ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/teleliban.jpg?v=6"
+      },
+      {
+        "id": 167,
+        "title": "Tv Seventeen",
+        "elahmad": "https://cdn.tvseventeen.com/test_tv_seventeen/index.m3u8",
+        "tvid": "TVSeventeen.lb",
+        "tvname": "TV Seventeen",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/tvseventeen.jpg?v=6"
+      },
+      {
+        "id": 168,
+        "title": "Al Mamlaka Tv",
+        "elahmad": "https://almamlka-live.ercdn.net/almamlka/almamlka.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/almamlakatv.jpg?v=6"
+      },
+      {
+        "id": 169,
+        "title": "Amman Tv",
+        "elahmad": "https://ammantv.c.s73cdn.net/23153d43-375a-472a-bc5f-9827582b5d22/elemental/live/master.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/amman_tv.jpg?v=6"
+      },
+      {
+        "id": 170,
+        "title": "Jordan Tv",
+        "elahmad": "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8",
+        "tvid": "Jordan ARB",
+        "tvname": "Jordan ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/jordan_tv.jpg?v=6"
+      },
+      {
+        "id": 171,
+        "title": "Ro'ya Tv",
+        "elahmad": "https://weyyak-live.akamaized.net/weyyak_roya/index.m3u8",
+        "tvid": "Roya TV ARB",
+        "tvname": "Roya TV ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/royatv.jpg?v=6"
+      },
+      {
+        "id": 172,
+        "title": "Jasco Events Tv",
+        "elahmad": "https://live.elahmad.net/http://82.212.74.100:8000/live/hls/8131.m3u8",
+        "tvlogo": "http://jascotvstreaming.com/uploads/settings/15201617635681.png"
+      },
+      {
+        "id": 173,
+        "title": "Kaif Tv",
+        "elahmad": "https://live.elahmad.net/http://82.212.74.2:8000/live/hls/7311.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kifa.jpg?v=6"
+      },
+      {
+        "id": 174,
+        "title": "Ajyal Tv",
+        "elahmad": "http://htvajyal.mada.ps:8888/ajyal/tracks-v1a1/mono.m3u8",
+        "tvid": "Ajyal TV ARB",
+        "tvname": "Ajyal TV ARB",
+        "tvlogo": "https://i.imgur.com/j1Xmygq.jpg?v=6"
+      },
+      {
+        "id": 175,
+        "title": "Al Aqsa Channel",
+        "elahmad": "https://live-1.linuxway.info/aqsatv/live/tv/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aqsa_tv.jpg?v=6"
+      },
+      {
+        "id": 176,
+        "title": "Alfajer Tv Hd 1",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=alfajertv&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alfajertv.jpg?v=6"
+      },
+      {
+        "id": 177,
+        "title": "Alfajer Tv Hd 2",
+        "elahmad": "http://two.alfajertv.com:8081/AlfajertvHDTwo_web/web/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alfajertv.jpg?v=6"
+      },
+      {
+        "id": 178,
+        "title": "An-najah News",
+        "elahmad": "https://streaming.najah.edu:8443/hls/AlNajah.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/najah.jpg?v=6"
+      },
+      {
+        "id": 179,
+        "title": "Maan News",
+        "elahmad": "http://htvmada.mada.ps:8888/maannews/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/maannews.jpg?v=6"
+      },
+      {
+        "id": 180,
+        "title": "Musawa Channel",
+        "elahmad": "http://htvpalsat.mada.ps:8888/musawa/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/musawa.jpg?v=6"
+      },
+      {
+        "id": 181,
+        "title": "Orient Radio + Palestine Mubasher",
+        "elahmad": "http://htvint.mada.ps:8889//orient/tracks-v1a1/mono.m3u8",
+        "tvlogo": "https://i.imgur.com/EKGnd0S.png"
+      },
+      {
+        "id": 182,
+        "title": "Palestine Mubasher",
+        "elahmad": "http://htvpalsat.mada.ps:8888/PBCLive/tracks-v1a1/mono.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/palestine_mobasher.jpg?v=6"
+      },
+      {
+        "id": 183,
+        "title": "Palestine Satellite Channel",
+        "elahmad": "http://htvpalsat.mada.ps:8888/PBC/tracks-v1a1/mono.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/palestine_tv.jpg?v=6"
+      },
+      {
+        "id": 184,
+        "title": "Al Quds Tv",
+        "elahmad": "http://live.alqudstoday.tv:8080/hls/alqudstv/alqudstv.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alqudstoday.jpg?v=6"
+      },
+      {
+        "id": 185,
+        "title": "Echorouk News",
+        "elahmad": "https://live.elahmad.net/https://echorouk-live-tv.dzsecurity.net/echo/EchoroukNews/playlist.m3u8",
+        "tvid": "EchoroukNews.dz",
+        "tvname": "Echorouk News",
+        "tvcountry": "DZ",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/echorouk_news.jpg?v=6"
+      },
+      {
+        "id": 186,
+        "title": "Echorouk Tv",
+        "elahmad": "https://live.elahmad.net/https://echorouk-live-tv.dzsecurity.net/echo/EchoroukTV/playlist.m3u8",
+        "tvid": "EchoroukTV.dz",
+        "tvname": "Echorouk TV",
+        "tvcountry": "DZ",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/echorouk_tv.jpg?v=6"
+      },
+      {
+        "id": 187,
+        "title": "Ennahar Tv",
+        "elahmad": "https://live.elahmad.net/https://echorouk-live-tv.dzsecurity.net/entv/EnnaharTV/playlist.m3u8",
+        "tvid": "EnnaharTV.dz",
+        "tvname": "Ennahar TV",
+        "tvcountry": "DZ",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/ennahartv.jpg?v=6"
+      },
+      {
+        "id": 188,
+        "title": "Al Anis Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/El_Fhama_TV/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alanistv.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 189,
+        "title": "Entv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/PROGRAMME_NATIONAL/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/entv_algerie.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 190,
+        "title": "Canal Algérie",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/CANAL_ALGERIE/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/canal_algerie.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 191,
+        "title": "Algérie Tv3",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/A3_HD/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/algerie3.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 192,
+        "title": "Algerie Tv4",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/TV_4/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/algerie4.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 193,
+        "title": "Algerie Tv5",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/TV_5/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/algerie5.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 194,
+        "title": "Algerie Tv6",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/TV_6_HD/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/algerie6.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 195,
+        "title": "Tv7 Elmaarifa",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/TV7_ELMAARIFA/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/algerie7.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 196,
+        "title": "Tv8 Edhakira",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/TV8_EDHAKIRA/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/algerie8.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 197,
+        "title": "Bahia Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/Bahia_TV/playlist.m3u8",
+        "tvlogo": "https://i.imgur.com/oBRXuH2.png",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 198,
+        "title": "Beur Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/Beur_TV/playlist.m3u8",
+        "tvlogo": "https://i.imgur.com/KQcT9cz.png",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 199,
+        "title": "Echorouk Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/Echorouk_TV_HD/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/echorouk_tv.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 200,
+        "title": "Echorouk News",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/ECHOROUK_NEWS/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/echorouk_news.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 201,
+        "title": "El Bilad",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/EL_BILAD/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/elbilad.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 202,
+        "title": "El Djazair N1",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/El_Djazair_N1/playlist.m3u8",
+        "tvlogo": "https://i.imgur.com/EoB4f6e.png",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 203,
+        "title": "El Fadjr Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/EL_FADJR_TV_DZ/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/el_fadjr_tv.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 204,
+        "title": "El Hayat Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/EL_HAYAT_TV_ALGERIE/playlist.m3u8",
+        "tvlogo": "https://i.imgur.com/fNLiJwK.png",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 205,
+        "title": "El Heddaf Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/EL_HEDDAF_TV/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/elheddaf.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 206,
+        "title": "Ennahar Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/ENNAHAR_TV/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/ennahartv.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 207,
+        "title": "Samira Tv",
+        "elahmad": "https://cdn02.hta.dz/abr_htatv/SamiraTV/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/samira_tv.jpg?v=6",
+        "tvgroup": "ALGERIA"
+      },
+      {
+        "id": 208,
+        "title": "I-news Tv",
+        "elahmad": "https://svs.itworkscdn.net/inewsiqlive/inewsiq.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/i_news.jpg?v=6"
+      },
+      {
+        "id": 209,
+        "title": "Al Etejah Tv",
+        "elahmad": "http://streaming.aletejahtv.iq:1935/etejah-newLive/smil:etejahNew.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aletejahtv.jpg?v=6"
+      },
+      {
+        "id": 210,
+        "title": "Al Sumaria",
+        "elahmad": "https://www.elAhmad.com/tv/m3u8/online_live_14_tv.m3u8?id=sumari&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "AlSumaria.iq",
+        "tvname": "Al Sumaria",
+        "tvcountry": "IQ",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alsumaria.jpg?v=6"
+      },
+      {
+        "id": 211,
+        "title": "Al Hurra",
+        "elahmad": "https://mbn-ingest-worldsafe.akamaized.net/hls/live/2038900/MBN_Alhurra_Worldsafe_HLS/merge.m3u8",
+        "tvid": "Al Hurra ARB",
+        "tvname": "Al Hurra ARB",
+        "tvlogo": "https://gdb.alhurra.eu/C4BE79AD-607A-4EBA-8449-7CC6E2B12566_w1200_r1_s.jpg?v=6"
+      },
+      {
+        "id": 212,
+        "title": "Al Hurra Iraq",
+        "elahmad": "https://mbn-ingest-worldsafe.akamaized.net/hls/live/2038899/MBN_Iraq_Worldsafe_HLS/merge.m3u8",
+        "tvid": "Al Hurra Iraq ARB",
+        "tvname": "Al Hurra Iraq ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/al_hurra_iraq.jpg?v=6"
+      },
+      {
+        "id": 213,
+        "title": "Al Iraqiya Tv",
+        "elahmad": "http://www.elAhmad.com/tv/hls/catiacast_1.php?id=iraqia_general&t=6449919ea18df51ad7af89267bc19859",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/aliraqya_tv.jpg?v=6"
+      },
+      {
+        "id": 214,
+        "title": "Al Iraqiya News",
+        "elahmad": "http://www.elAhmad.com/tv/hls/catiacast_1.php?id=Iraqi_news&t=6449919ea18df51ad7af89267bc19859",
+        "tvid": "",
+        "tvname": "Al Iraqiya TV ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/iraqiya_news.jpg?v=6"
+      },
+      {
+        "id": 215,
+        "title": "Al Rafidain",
+        "elahmad": "https://cdg8.edge.technocdn.com/arrafidaintv/abr_live/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alrafidain.jpg?v=6"
+      },
+      {
+        "id": 216,
+        "title": "Al Rafidain Hq",
+        "elahmad": "http://149.202.79.190:8081/arrafidaintv/publish/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alrafidain.jpg?v=6"
+      },
+      {
+        "id": 217,
+        "title": "Al Rasheed",
+        "elahmad": "https://media1.livaat.com/AL-RASHEED-HD/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alrasheed.jpg?v=6"
+      },
+      {
+        "id": 218,
+        "title": "Al Sharqiya",
+        "elahmad": "https://5d94523502c2d.streamlock.net/home/mystream/playlist.m3u8",
+        "tvid": "Al Sharqiya ARB",
+        "tvname": "Al Sharqiya ARB",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/alsharqiya.jpg?v=6"
+      },
+      {
+        "id": 219,
+        "title": "Al Sharqiya News",
+        "elahmad": "https://5d94523502c2d.streamlock.net/alsharqiyalive/mystream/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/charkiyanews.jpg?v=6"
+      },
+      {
+        "id": 220,
+        "title": "Dijlah",
+        "elahmad": "https://ghaasiflu.online/Dijlah/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dijlah.jpg?v=6"
+      },
+      {
+        "id": 221,
+        "title": "Dijlah (backup)",
+        "elahmad": "http://91.134.145.75:10001/Dijlah/tracks-v1a1/mono.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/dijlah.jpg?v=6"
+      },
+      {
+        "id": 222,
+        "title": "Kurd Channel",
+        "elahmad": "https://server12.ikomg.live/hls/kurd.m3u8",
+        "tvlanguage": "Kurdish",
+        "tvlogo": "https://www.kurdch.tv/wp-content/uploads/2020/06/kurdch-logo-300x240.png"
+      },
+      {
+        "id": 223,
+        "title": "Kurdistan Tv",
+        "elahmad": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/chunklist.m3u8",
+        "tvlanguage": "Kurdish",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/kurdistantv.jpg?v=6"
+      },
+      {
+        "id": 224,
+        "title": "Kurdsat",
+        "elahmad": "http://ikomg2.mmdlive.lldns.net/ikomg2/366ca61db4c646a2bf9cd9f92dd6321c/manifest.m3u8",
+        "tvlanguage": "Kurdish",
+        "tvlogo": "https://i.imgur.com/XFbwbi4.png"
+      },
+      {
+        "id": 225,
+        "title": "Mbc Iraq",
+        "elahmad": "https://shls-iraq-prod-dub.shahid.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/mbc_iraq.jpg?v=6"
+      },
+      {
+        "id": 226,
+        "title": "Rudaw Tv",
+        "elahmad": "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
+        "tvlanguage": "Kurdish",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/rudawtv.jpg?v=6"
+      },
+      {
+        "id": 227,
+        "title": "Zagros",
+        "elahmad": "https://5a3ed7a72ed4b.streamlock.net/zagrostv/SMIL:myStream.smil/playlist.m3u8",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/zagrosnews.jpg?v=6"
+      },
+      {
+        "id": 228,
+        "title": "Belqees Tv",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UCxA_zZwALQMmVMSZyLKC-Nw&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/belqees_tv.jpg?v=6",
+        "tvgroup": "yemen"
+      },
+      {
+        "id": 229,
+        "title": "Watania 1",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UCdvWVsmQBROkgcGzVep73oA&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/tunisia_watania1.jpg?v=6",
+        "tvgroup": "tunisia"
+      },
+      {
+        "id": 230,
+        "title": "Watania 2",
+        "elahmad": "https://www.youtube.com/embed/live_stream?channel=UCJW9gatYczI191TunQxMGbA&autoplay=1",
+        "tvlogo": "http://www.elahmad.com/tv/mobiletv/images/watania2.jpg?v=6",
+        "tvgroup": "tunisia"
+      },
+      {
+        "id": 231,
+        "title": "Elahmad Com",
+        "elahmad": "http://tinyurl.com/4r995jdn?.m3u8",
+        "tvlogo": "https://i.imguR.com/cuNlrK6.jpg?v=6"
+      },
+      {
+        "id": 232,
+        "title": "Elahmad.com",
+        "elahmad": "https://i.imgur.com/N7O42VP.mp4",
+        "tvid": "",
+        "tvname": "",
+        "tvlanguage": "Arabic",
+        "tvlogo": "https://i.imgur.com/cuNlrK6.jpg",
+        "tvgroup": "News"
+      }
+    ];
+    var results4 = [
+
+      {
+        elahmad: "https://hls.tvhub.tv/hls/bein_sports_1_n_hevc/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "1000",
+        title: "bein-sport1"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport2/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "100",
+        title: "bein-sport2"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport3/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "101",
+        title: "bein-sport3"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport4/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "102",
+        title: "bein-sport4"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport5/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "103",
+        title: "bein-sport5"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport6/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "104",
+        title: "bein-sport6"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport7/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "105",
+        title: "bein-sport7"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport8/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "106",
+        title: "bein-sport8"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/bein-sport9/tracks-v1a1/mono.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "107",
+        title: "bein-sport9"
+      },
+      {
+        elahmad: "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "108",
+        title: "عمان"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ssc2/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "109",
+        title: "ssc2"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ssc3/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "110",
+        title: "ssc3"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ssc4/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "111",
+        title: "ssc4"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ssc5/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "112",
+        title: "ssc5"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ssc-extra1/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "113",
+        title: "extra1"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ssc-extra2/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "114",
+        title: "extra2"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ssc-extra3/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "115",
+        title: "extra3"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ad-sport-pre1/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "116",
+        title: "ad-sport1"
+      },
+      {
+        elahmad: "https://stream.tvhub.tv:32123/ad-sport-pre2/index.m3u8",
+        logo: "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+        id: "117",
+        title: "ad-sport2"
+      },
+    ];
+    var results5 = $.get("http://tvapi.shabakaty.com/api/channels?id_groups=14", function (data, status) { results5 = data.data; });
+    var results8 =
+      [
+
+        {
+          elahmad: "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+          id: "1",
+          title: "العربية"
+        },
+        {
+          elahmad: "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+          id: "2",
+          title: "الحدث"
+        },
+        {
+          elahmad: "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+          id: "3",
+          title: "الجزيرة"
+        },
+        {
+          elahmad: "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+          id: "4",
+          title: "الجزيرة"
+        },
+
+      ];
+
+    setTimeout(function () {
+      var jmjms = {
+        0: [{ title: "  الاخبار", ch: results0 }],
+        1: [{ title: "  الوثائقيات", ch: results1 }],
+        2: [{ title: "  افلام", ch: results2 }],
+        3: [{ title: "  عام", ch: results3 }],
+        4: [{ title: "  رياضة", ch: results4 }],
+        5: [{ title: "  اطفال", ch: results5 }],
+        6: [{ title: "  عراقيات", ch: results6 }],
+        7: [{ title: "  يوتيوب", ch: results7 }],
+        8: [{ title: "  اخبار٢", ch: results8 }],
+        9: [{ title: " منوعه", ch: results9 }],
+      }
+
+      Object.keys(jmjms).forEach(el => {
+        //console.log(jmjms[Object.keys(jmjms)[el]][0].ch.length)
+        //console.log(el)
+        let ccb = jmjms[Object.keys(jmjms)[el]][0].ch.length;
+        if (ccb == undefined) {
+          ccb = 0;
+        }
+        $('.mune').append(`<button type="button" class="btn btn-info t${el}"><span class="badge">${ccb} </span>${jmjms[Object.keys(jmjms)[el]][0].title}</button>`);
+
+        $(`.t${el}`).off().click(function name(params) {
+          $('.mune2').empty();
+
+          jmjms[Object.keys(jmjms)[el]][0].ch.forEach(el1 => {
+            //var uu=jmjms[Object.keys(jmjms)[el]][0].ch[el1];
+
+            $('.mune2').append(`
+		  <div class="video-cont j${el1.id}">
+		  <a class="title">${el1.title}</a>
+		  </div>
+		  `);
+
+
+            $('.j' + el1.id).off().click(function (params) {
+              $('.video-cont').removeClass('immg');
+              $(this).addClass('immg');
+
+              if (el1.elahmad.split('.m3u8').length > 1) {
+
+                // if(el1.elahmad.indexOf('.m3u8') > -1) {
+
+
+                kut(el1.elahmad);
+
+              } else {
+                //  console.log(xx.length)
+
+                if (zz12) {
+                  hls.stopLoad();
+                }
+                $('.jms1').html(0);
+                $('.jms2').html(0);
+                if ($('#player').length == 0) {
+                  $('#ytplayer').empty();//https://www.youtube.com/embed/${params}?autoplay=1
+                  $('#ytplayer').append(`<iframe id="player"
+        src="{params}" frameborder="0"  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" ></iframe>`)
+                  //$('#player').load()
+                }
+
+                let jassim = el1.elahmad.replace("=", "/");
+
+                youtube(el1.elahmad);
+              }
+              // 
+            });
+
+          });
+        });
+      });
+
+
+      $('.mune').append(`<span type="button" class="btn btn-info kk24" ></span>`);
+    }, 1000)
+
+
+
+
+
+
+    //-----------------------------------------------------------------------------//
+    let elem = document.querySelector(".jw-reset");
+    //var elem = document.documentElement;
+
+    var onmousestop;
+    var thread;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.mozRequestFullScreen) { /* Firefox */
+        elem.mozRequestFullScreen();
+      } else if (elem.webkitRequestFullscreen) { /* Chrome, Safari & Opera */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE/Edge */
+        elem.msRequestFullscreen();
+      }
+
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.mozCancelFullScreen) {
+        document.mozCancelFullScreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+
+
+    }
+
+    var hls;
+    var video;
+
+    var timeout;
+    var duration = 10000;
+    document.addEventListener('mousemove', function () {
+      // video.setAttribute("controls", "controls");
+      $('.mune2').show();
+      $('.kkuutt').show();
+      $('.mune').show();
+      $('#streamURL').show();
+      $('.fullscreen').show();
+      $('.jms1').show();
+      $('.jms2').show();
+      //$('#loadLevelControl').show();
+      //$('#video').css({ cursor: 'default' })
+      clearTimeout(timeout);
+      timeout = setTimeout(function () {
+        // video.removeAttribute("controls");
+        // $('#video').css({ cursor: 'none' })
+        $('.mune2').hide();
+        $('.fullscreen').hide();
+        $('.mune').hide();
+        $('.kkuutt').hide();
+        // $('#streamURL').hide();
+        $('.jms1').hide();
+        $('.jms2').hide();
+        //$('#loadLevelControl').hide();
+      }, duration)
+    });
+
+
+    var zz12 = false;
+
+
+
+    //https://www.youtube.com/embed/live_stream?channel=UCdvWVsmQBROkgcGzVep73oA&autoplay=1
+    function youtube(params) {
+
+      //$('#player').load()
+      //	}else{
+      $('#player').attr('src', `${params}`)
+      //document.getElementById("player").src = `https://www.youtube.com/embed/${params}?autoplay=1`;
+      $('.jms1').html(0);
+      $('.jms2').html(0);
+
+
+    }
+
+    function kut(url) {
+      if ($('#video').length == 0) {
+        $('#ytplayer').empty();
+
+        $('#ytplayer').append(`<video id="video" controls preload="auto" class="videoCentered" ></video>`)
+        video = document.getElementById('video');
+        video.volume = 0.95;
+      }
+      $('.jms1').off().click(function name(params) {
+        if (zz12) {
+          hls.stopLoad();
+        }
+        $('#ytplayer').empty();
+
+      })
+      $('.jms2').off().click(function name(params) {
+
+        hls.loadLevel = -1;
+      })
+
+
+
+      var Config = {
+        debug: true,
+        enableWorker: true,
+        lowLatencyMode: true,
+        backBufferLength: 5,
+
+      };
+
+
+      if (Hls.isSupported()) {
+        zz12 = true;
+        hls = new Hls();
+        var m3u8Url = decodeURIComponent(url)
+        hls.loadSource(m3u8Url);
+        hls.attachMedia(video);
+        //hls.loadLevel=0;
+        hls.on(Hls.Events.MANIFEST_PARSED, function () {
+
+          video.play();
+          //if (hls.loadLevel==0) {
+          //hls.loadLevel=-1;
+          //}
+
+        });
+
+
+        hls.on(Hls.Events.FRAG_BUFFERED, function () {
+
+          //console.log(hls.loadLevel)
+          if (hls.loadLevel == 0) {
+            hls.loadLevel = -1;
+          }
+
+          try {
+            var loadLevel1 = hls.levels[hls.loadLevel].height;
+            var loadLevel = hls.levels[hls.currentLevel].height;
+
+            var r = video.buffered;
+            var pos = video.currentTime,
+              bufferLen;
+
+            for (var i = 0, bufferLen = 0; i < r.length; i++) {
+              var start = r.start(i) / video.duration;
+              var end = r.end(i) / video.duration;
+
+              bufferLen = r.end(i) - pos;
+
+
+              if (pos >= r.start(i) && pos < r.end(i)) {
+                // play position is inside this buffer TimeRange, retrieve end of buffer position and buffer length
+                bufferLen = r.end(i) - pos;
+              }
+            }
+
+            let jj = bufferLen.toFixed(0);
+
+            //console.log('---2---', loadLevel)
+            $('.jms1').html(loadLevel);
+            $('.jms2').html(jj);
+
+          } catch (error) { console.log('---3---', error) }
+        });
+
+
+
+
+        // document.title = url
+      }
+    }
+
+
+
+
+  </script>
+
+</body>
+
+</html>
